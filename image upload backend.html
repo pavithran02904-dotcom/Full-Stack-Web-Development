@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .container {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        img {
+            max-width: 100%;
+            margin-top: 20px;
+            display: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Upload Image</h2>
+
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/*"
+        >
+
+        <br><br>
+
+        <button onclick="uploadImage()">
+            Upload
+        </button>
+
+        <p id="message"></p>
+
+        <img id="preview" alt="Image Preview">
+    </div>
+
+    <script>
+        async function uploadImage() {
+            const fileInput =
+                document.getElementById("imageInput");
+
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select an image.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("image", file);
+
+            try {
+                const response = await fetch(
+                    "http://localhost:3000/upload-image",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const result = await response.json();
+
+                document.getElementById("message")
+                    .innerText = result.message;
+
+                if (result.imageUrl) {
+                    const preview =
+                        document.getElementById("preview");
+
+                    preview.src =
+                        "http://localhost:3000" +
+                        result.imageUrl;
+
+                    preview.style.display = "block";
+                }
+            } catch (error) {
+                document.getElementById("message")
+                    .innerText =
+                    "Upload failed.";
+            }
+        }
+    </script>
+
+</body>
+</html>

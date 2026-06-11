@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Management System</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #f4f4f4;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    .form-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+    }
+
+    .delete-btn {
+        background: red;
+    }
+</style>
+</head>
+<body>
+
+<h1>Internship Management System</h1>
+
+<div class="form-container">
+
+    <div class="form-group">
+        <label>Student Name</label>
+        <input type="text" id="studentName">
+    </div>
+
+    <div class="form-group">
+        <label>College</label>
+        <input type="text" id="college">
+    </div>
+
+    <div class="form-group">
+        <label>Company</label>
+        <input type="text" id="company">
+    </div>
+
+    <div class="form-group">
+        <label>Domain</label>
+        <select id="domain">
+            <option>Web Development</option>
+            <option>Frontend Development</option>
+            <option>Backend Development</option>
+            <option>Full Stack Development</option>
+            <option>Data Science</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Duration (Months)</label>
+        <input type="number" id="duration">
+    </div>
+
+    <button onclick="addInternship()">Add Internship</button>
+
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>College</th>
+            <th>Company</th>
+            <th>Domain</th>
+            <th>Duration</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="internshipTable"></tbody>
+</table>
+
+<script>
+    let internships = [];
+    let internshipId = 1;
+
+    function addInternship() {
+        const studentName =
+            document.getElementById("studentName").value;
+
+        const college =
+            document.getElementById("college").value;
+
+        const company =
+            document.getElementById("company").value;
+
+        const domain =
+            document.getElementById("domain").value;
+
+        const duration =
+            document.getElementById("duration").value;
+
+        if (!studentName || !college ||
+            !company || !duration) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        internships.push({
+            id: internshipId++,
+            studentName,
+            college,
+            company,
+            domain,
+            duration
+        });
+
+        renderTable();
+
+        document.getElementById("studentName").value = "";
+        document.getElementById("college").value = "";
+        document.getElementById("company").value = "";
+        document.getElementById("duration").value = "";
+    }
+
+    function deleteInternship(id) {
+        internships = internships.filter(
+            internship => internship.id !== id
+        );
+
+        renderTable();
+    }
+
+    function renderTable() {
+        const table =
+            document.getElementById("internshipTable");
+
+        table.innerHTML = internships.map(internship => `
+            <tr>
+                <td>${internship.id}</td>
+                <td>${internship.studentName}</td>
+                <td>${internship.college}</td>
+                <td>${internship.company}</td>
+                <td>${internship.domain}</td>
+                <td>${internship.duration} Months</td>
+                <td>
+                    <button class="delete-btn"
+                        onclick="deleteInternship(${internship.id})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+    }
+</script>
+
+</body>
+</html>

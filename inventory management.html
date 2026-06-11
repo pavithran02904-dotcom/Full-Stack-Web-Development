@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Management System</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background-color: #f4f6f9;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        padding: 10px 15px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .delete-btn {
+        background: red;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+    }
+
+    .low-stock {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Inventory Management System</h1>
+
+    <div class="form-card">
+
+        <input type="text" id="productName"
+               placeholder="Product Name">
+
+        <input type="number" id="productQty"
+               placeholder="Quantity">
+
+        <input type="number" id="productPrice"
+               placeholder="Price">
+
+        <button onclick="addProduct()">
+            Add Product
+        </button>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total Value</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="inventoryTable"></tbody>
+    </table>
+
+</div>
+
+<script>
+let inventory = [];
+let productId = 1;
+
+function addProduct() {
+
+    const name = document.getElementById("productName").value;
+    const qty = Number(document.getElementById("productQty").value);
+    const price = Number(document.getElementById("productPrice").value);
+
+    if (!name || qty <= 0 || price <= 0) {
+        alert("Please enter valid product details.");
+        return;
+    }
+
+    inventory.push({
+        id: productId++,
+        name,
+        qty,
+        price
+    });
+
+    renderInventory();
+
+    document.getElementById("productName").value = "";
+    document.getElementById("productQty").value = "";
+    document.getElementById("productPrice").value = "";
+}
+
+function deleteProduct(id) {
+    inventory = inventory.filter(item => item.id !== id);
+    renderInventory();
+}
+
+function renderInventory() {
+
+    const table = document.getElementById("inventoryTable");
+
+    table.innerHTML = inventory.map(item => {
+
+        const status =
+            item.qty < 10
+            ? '<span class="low-stock">Low Stock</span>'
+            : 'In Stock';
+
+        return `
+        <tr>
+            <td>${item.id}</td>
+            <td>${item.name}</td>
+            <td>${item.qty}</td>
+            <td>₹${item.price}</td>
+            <td>₹${item.qty * item.price}</td>
+            <td>${status}</td>
+            <td>
+                <button
+                    class="delete-btn"
+                    onclick="deleteProduct(${item.id})">
+                    Delete
+                </button>
+            </td>
+        </tr>`;
+    }).join("");
+}
+</script>
+
+</body>
+</html>

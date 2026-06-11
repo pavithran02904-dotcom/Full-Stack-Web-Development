@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Management System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    background:white;
+}
+
+.hero h1{
+    margin-bottom:15px;
+}
+
+.btn{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+footer{
+    text-align:center;
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>E-Commerce System</h2>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Orders</a>
+        <a href="#">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Industrial Full Stack Project</h1>
+    <p>E-Commerce Management Dashboard</p>
+    <button class="btn">Shop Now</button>
+</section>
+
+<div class="container">
+
+<h2>Products</h2>
+
+<div class="products" id="productList"></div>
+
+</div>
+
+<footer>
+    <p>© 2026 E-Commerce Management System</p>
+</footer>
+
+<script>
+
+const products = [
+
+{
+id:1,
+name:"Laptop",
+price:55000,
+image:"https://via.placeholder.com/300x200"
+},
+
+{
+id:2,
+name:"Mobile",
+price:25000,
+image:"https://via.placeholder.com/300x200"
+},
+
+{
+id:3,
+name:"Headphones",
+price:3000,
+image:"https://via.placeholder.com/300x200"
+}
+
+];
+
+const productList =
+document.getElementById("productList");
+
+products.forEach(product=>{
+
+productList.innerHTML += `
+
+<div class="card">
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p>₹${product.price}</p>
+
+<button class="btn">
+Add to Cart
+</button>
+
+</div>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>

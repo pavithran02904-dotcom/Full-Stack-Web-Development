@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS Platform</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial,sans-serif;
+    }
+
+    body{
+        background:#f4f6f9;
+    }
+
+    header{
+        background:#007bff;
+        color:white;
+        padding:15px;
+        text-align:center;
+    }
+
+    .container{
+        width:90%;
+        max-width:1200px;
+        margin:20px auto;
+    }
+
+    .course-form{
+        background:white;
+        padding:20px;
+        border-radius:8px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        margin-bottom:20px;
+    }
+
+    .course-form input,
+    .course-form textarea{
+        width:100%;
+        padding:10px;
+        margin:10px 0;
+        border:1px solid #ccc;
+        border-radius:5px;
+    }
+
+    .course-form button{
+        background:#007bff;
+        color:white;
+        border:none;
+        padding:10px 20px;
+        cursor:pointer;
+        border-radius:5px;
+    }
+
+    .courses{
+        display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+        gap:20px;
+    }
+
+    .course-card{
+        background:white;
+        padding:15px;
+        border-radius:8px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .course-card h3{
+        margin-bottom:10px;
+    }
+
+    .course-card button{
+        margin-top:10px;
+        background:red;
+        color:white;
+        border:none;
+        padding:8px 12px;
+        cursor:pointer;
+        border-radius:5px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Learning Management System (LMS)</h1>
+</header>
+
+<div class="container">
+
+    <div class="course-form">
+        <h2>Add New Course</h2>
+
+        <input type="text" id="courseName"
+               placeholder="Course Name">
+
+        <textarea id="courseDescription"
+                  placeholder="Course Description"></textarea>
+
+        <button onclick="addCourse()">
+            Add Course
+        </button>
+    </div>
+
+    <div class="courses" id="coursesContainer">
+    </div>
+
+</div>
+
+<script>
+let courses = [];
+
+function addCourse() {
+
+    const name =
+        document.getElementById("courseName").value;
+
+    const description =
+        document.getElementById("courseDescription").value;
+
+    if(name === "" || description === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    courses.push({
+        id: Date.now(),
+        name,
+        description
+    });
+
+    renderCourses();
+
+    document.getElementById("courseName").value = "";
+    document.getElementById("courseDescription").value = "";
+}
+
+function deleteCourse(id) {
+    courses = courses.filter(
+        course => course.id !== id
+    );
+
+    renderCourses();
+}
+
+function renderCourses() {
+
+    const container =
+        document.getElementById("coursesContainer");
+
+    container.innerHTML = "";
+
+    courses.forEach(course => {
+
+        container.innerHTML += `
+            <div class="course-card">
+                <h3>${course.name}</h3>
+                <p>${course.description}</p>
+
+                <button onclick="deleteCourse(${course.id})">
+                    Delete
+                </button>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>

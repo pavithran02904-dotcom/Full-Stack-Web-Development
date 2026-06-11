@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Management System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:20px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    color:#007bff;
+}
+
+.form-section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    color:white;
+}
+
+.add-btn{
+    background:#28a745;
+    margin-top:15px;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.search-box{
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+@media(max-width:768px){
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Healthcare Management System</h1>
+
+<div class="dashboard">
+    <div class="card">
+        <h2 id="totalPatients">0</h2>
+        <p>Total Patients</p>
+    </div>
+
+    <div class="card">
+        <h2 id="totalAppointments">0</h2>
+        <p>Appointments</p>
+    </div>
+</div>
+
+<div class="form-section">
+
+<h2>Add Patient</h2>
+
+<div class="form-grid">
+
+<input type="text"
+       id="patientName"
+       placeholder="Patient Name">
+
+<input type="number"
+       id="patientAge"
+       placeholder="Age">
+
+<select id="patientGender">
+    <option value="">Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+</select>
+
+<input type="text"
+       id="patientPhone"
+       placeholder="Phone Number">
+
+<input type="text"
+       id="patientDisease"
+       placeholder="Disease">
+
+<input type="date"
+       id="appointmentDate">
+
+</div>
+
+<button class="add-btn"
+        onclick="addPatient()">
+Add Patient
+</button>
+
+</div>
+
+<input type="text"
+       id="searchInput"
+       class="search-box"
+       placeholder="Search Patient..."
+       onkeyup="searchPatient()">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Phone</th>
+<th>Disease</th>
+<th>Appointment</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="patientTable">
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let patients = [];
+let patientId = 1001;
+
+function addPatient(){
+
+    const name =
+        document.getElementById("patientName").value;
+
+    const age =
+        document.getElementById("patientAge").value;
+
+    const gender =
+        document.getElementById("patientGender").value;
+
+    const phone =
+        document.getElementById("patientPhone").value;
+
+    const disease =
+        document.getElementById("patientDisease").value;
+
+    const appointment =
+        document.getElementById("appointmentDate").value;
+
+    if(!name || !age || !gender ||
+       !phone || !disease || !appointment){
+
+        alert("Please fill all fields");
+        return;
+    }
+
+    patients.push({
+        id: patientId++,
+        name,
+        age,
+        gender,
+        phone,
+        disease,
+        appointment
+    });
+
+    clearForm();
+    renderPatients();
+    updateDashboard();
+}
+
+function renderPatients(){
+
+    const table =
+        document.getElementById("patientTable");
+
+    table.innerHTML = "";
+
+    patients.forEach(patient => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${patient.id}</td>
+            <td>${patient.name}</td>
+            <td>${patient.age}</td>
+            <td>${patient.gender}</td>
+            <td>${patient.phone}</td>
+            <td>${patient.disease}</td>
+            <td>${patient.appointment}</td>
+            <td>
+                <button class="delete-btn"
+                    onclick="deletePatient(${patient.id})">
+                    Delete
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function deletePatient(id){
+
+    patients =
+        patients.filter(patient => patient.id !== id);
+
+    renderPatients();
+    updateDashboard();
+}
+
+function updateDashboard(){
+
+    document.getElementById("totalPatients")
+        .textContent = patients.length;
+
+    document.getElementById("totalAppointments")
+        .textContent = patients.length;
+}
+
+function searchPatient(){
+
+    const keyword =
+        document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll("#patientTable tr");
+
+    rows.forEach(row => {
+
+        const text =
+            row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(keyword)
+            ? ""
+            : "none";
+    });
+}
+
+function clearForm(){
+
+    document.getElementById("patientName").value="";
+    document.getElementById("patientAge").value="";
+    document.getElementById("patientGender").value="";
+    document.getElementById("patientPhone").value="";
+    document.getElementById("patientDisease").value="";
+    document.getElementById("appointmentDate").value="";
+}
+
+</script>
+
+</body>
+</html>

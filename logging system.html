@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logging System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #logs {
+            margin-top: 20px;
+            text-align: left;
+            border: 1px solid #ccc;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+
+        .info {
+            color: blue;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Application Logging System</h1>
+
+    <button onclick="logInfo()">Info Log</button>
+    <button onclick="logSuccess()">Success Log</button>
+    <button onclick="logError()">Error Log</button>
+    <button onclick="clearLogs()">Clear Logs</button>
+
+    <div id="logs"></div>
+
+    <script>
+        const logsContainer = document.getElementById("logs");
+
+        function addLog(type, message) {
+            const time = new Date().toLocaleTimeString();
+
+            const logEntry = document.createElement("p");
+            logEntry.className = type;
+            logEntry.textContent = `[${time}] ${type.toUpperCase()}: ${message}`;
+
+            logsContainer.appendChild(logEntry);
+
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+
+            console.log(`[${type}] ${message}`);
+        }
+
+        function logInfo() {
+            addLog("info", "User opened dashboard.");
+        }
+
+        function logSuccess() {
+            addLog("success", "Data saved successfully.");
+        }
+
+        function logError() {
+            addLog("error", "Failed to connect to server.");
+        }
+
+        function clearLogs() {
+            logsContainer.innerHTML = "";
+        }
+    </script>
+
+</body>
+</html>
